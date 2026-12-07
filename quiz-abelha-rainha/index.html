@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seja revendedora Abelha Rainha | Sencia Cosméticos</title>
+<meta name="description" content="Responda 6 perguntas e receba o catálogo Abelha Rainha no WhatsApp com a Sencia Cosméticos.">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '831038400946500');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=831038400946500&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+<style>
+  :root{
+    --plum:#3f2530;
+    --plum-2:#573444;
+    --gold:#f2c46d;
+    --gold-dark:#d9a63f;
+    --sand:#f9e8c5;
+    --cream:#fffbf3;
+    --text:#3f2530;
+    --muted:#7a666c;
+    --border:#ecdcc0;
+    --maxw:460px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#f3ebdb;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  #app{
+    width:100%;
+    max-width:var(--maxw);
+    min-height:100vh;
+    background:var(--cream);
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 8px 30px rgba(63,37,48,.10);
+  }
+  @media (min-width:640px){
+    body{padding:32px 0;}
+    #app{min-height:calc(100vh - 64px); border-radius:24px; overflow:hidden;}
+  }
+  #header-fixed{position:sticky; top:0; z-index:10; background:var(--cream); flex-shrink:0;}
+  #brand{
+    text-align:center;
+    padding:16px 0 12px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.14em;
+    color:var(--plum);
+  }
+  #brand span{color:var(--gold-dark);}
+  #progress-wrap{height:6px; background:var(--border); width:100%;}
+  #progress-bar{height:100%; width:0%; background:var(--gold); transition:width .35s ease;}
+  #topbar{display:flex; align-items:center; height:44px; padding:0 8px; flex-shrink:0;}
+  #back-btn{
+    width:36px;height:36px;border:none;background:transparent;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    color:var(--plum);font-size:22px;visibility:hidden;
+  }
+  #back-btn.visible{visibility:visible;}
+  #back-btn:hover{background:var(--sand);}
+
+  #screen{
+    flex:1;
+    padding:8px 24px 36px;
+    display:flex;
+    flex-direction:column;
+    opacity:1;
+    transform:translateX(0);
+    transition:opacity .22s ease, transform .22s ease;
+  }
+  #screen.leave-fwd{opacity:0; transform:translateX(-16px);}
+  #screen.leave-back{opacity:0; transform:translateX(16px);}
+  #screen.enter-fwd{opacity:0; transform:translateX(16px);}
+  #screen.enter-back{opacity:0; transform:translateX(-16px);}
+
+  .eyebrow{
+    font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    color:#8a5a1c; text-align:center; margin:6px 0 8px;
+  }
+  h1.q-title{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;
+    font-size:27px;
+    line-height:1.2;
+    text-align:center;
+    margin:8px 0 10px;
+    color:var(--plum);
+  }
+  p.q-subtitle{font-size:15px; text-align:center; color:var(--muted); margin:0 0 24px; line-height:1.45;}
+
+  /* intro */
+  .hero{
+    background:var(--plum);
+    border-radius:22px;
+    padding:30px 22px 26px;
+    text-align:center;
+    margin-top:6px;
+  }
+  .hero .eyebrow{color:var(--gold); margin-top:0;}
+  .hero h1.q-title{color:#fff; font-size:30px; margin-top:6px;}
+  .hero p{color:#e9d9dd; font-size:15px; line-height:1.5; margin:0 0 4px;}
+  .perks{list-style:none; margin:20px 0 0; padding:16px 0 0; border-top:1px solid rgba(255,255,255,.15); text-align:left; display:flex; flex-direction:column; gap:9px;}
+  .perks li{color:#fff; font-size:14.5px; font-weight:600; display:flex; gap:10px; align-items:center;}
+  .perks li::before{content:"✓"; flex-shrink:0; width:20px; height:20px; border-radius:50%; background:var(--gold); color:var(--plum); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+  .hero .bee{font-size:38px; line-height:1; margin-bottom:6px;}
+  .primary-btn{
+    display:block; width:100%;
+    border:none; border-radius:14px;
+    background:var(--gold); color:var(--plum);
+    font-size:16px; font-weight:800;
+    padding:17px 16px; margin-top:22px;
+    cursor:pointer;
+    transition:transform .1s ease, background .15s ease;
+  }
+  .primary-btn:hover{background:#f5ce84;}
+  .primary-btn:active{transform:scale(.99);}
+  .primary-btn:disabled{opacity:.45; cursor:not-allowed;}
+  .legal-text{font-size:12px; text-align:center; color:var(--muted); margin-top:18px; line-height:1.4;}
+
+  /* opções */
+  .options{display:flex; flex-direction:column; gap:12px;}
+  .opt-btn{
+    display:flex; align-items:center; gap:12px;
+    width:100%; text-align:left;
+    padding:16px;
+    border:2px solid var(--border);
+    border-radius:14px;
+    background:#fff;
+    font-size:16px; font-weight:600; line-height:1.3;
+    color:var(--text);
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .opt-btn:hover{border-color:var(--gold-dark);}
+  .opt-btn:active{transform:scale(.99);}
+  .opt-btn.selected{border-color:var(--gold-dark); background:var(--sand);}
+  .opt-icon{font-size:22px; flex-shrink:0; width:28px; text-align:center;}
+  .opt-label{flex:1;}
+  .opt-arrow{color:var(--gold-dark); font-size:20px; flex-shrink:0;}
+
+  /* cards de linha de produto */
+  .line-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .line-card{
+    border:2px solid var(--border); border-radius:16px; background:#fff;
+    overflow:hidden; cursor:pointer; text-align:center; padding:0;
+    font:inherit; color:inherit;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .line-card:hover{transform:translateY(-2px); border-color:var(--gold-dark);}
+  .line-card.selected{border-color:var(--gold-dark);}
+  .line-card.wide{grid-column:1 / -1;}
+  .line-photo{
+    aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(160deg,var(--sand),#f4d9a3); font-size:44px; overflow:hidden;
+  }
+  .line-card.wide .line-photo{aspect-ratio:auto; padding:14px; font-size:28px;}
+  .line-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .line-name{padding:11px 8px; font-size:14px; font-weight:800; background:#fff;}
+
+  /* lead */
+  .lead-card{background:var(--sand); border-radius:20px; padding:24px 20px;}
+  .lead-card h1.q-title{font-size:25px; margin-top:0;}
+  .field{margin-top:12px;}
+  .field label{display:block; font-size:13px; font-weight:700; margin:0 0 6px 2px;}
+  .text-input{
+    width:100%; padding:15px 14px; font-size:16px;
+    border:2px solid var(--border); border-radius:12px; background:#fff;
+    color:var(--text); font-family:inherit; outline:none;
+  }
+  .text-input:focus{border-color:var(--gold-dark);}
+  .consent-text{font-size:12px; color:var(--muted); line-height:1.45; margin-top:14px; text-align:center;}
+
+  /* resultado */
+  .res-card{
+    background:#fff; border:1.5px solid var(--border); border-radius:18px;
+    padding:22px 20px; margin:6px 0 16px;
+  }
+  .res-card .eyebrow{text-align:left; margin-top:0;}
+  .res-card h2{font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:26px; line-height:1.2; margin:4px 0 10px;}
+  .res-card p{font-size:16px; line-height:1.5; margin:0; color:var(--text);}
+  .res-card p + p{margin-top:10px;}
+  .mirror{
+    background:var(--sand); border-radius:14px; padding:14px 16px;
+    font-size:14.5px; line-height:1.5; margin-bottom:6px;
+  }
+  .mirror b{color:var(--plum);}
+  .bullets{list-style:none; margin:12px 0 0; padding:0;}
+  .bullets li{display:flex; gap:10px; font-size:15px; line-height:1.4; padding:5px 0;}
+  .bullets li::before{content:"🐝"; flex-shrink:0;}
+
+  /* obrigada */
+  .thanks{text-align:center; padding-top:26px;}
+  .thanks .big{font-size:56px; line-height:1;}
+  .wa-btn{
+    display:block; text-decoration:none; text-align:center;
+    background:#25d366; color:#06361a; font-weight:800; font-size:16px;
+    border-radius:14px; padding:17px 16px; margin-top:22px;
+  }
+  .ghost-link{display:block; text-align:center; margin-top:14px; color:var(--plum); font-weight:700; font-size:14px;}
+
+  /* loading */
+  .center-flow{flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:60px;}
+  .loading-icon{font-size:48px; margin-bottom:14px;}
+  .autoprogress-wrap{width:100%; height:8px; background:var(--border); border-radius:99px; overflow:hidden; margin-top:26px;}
+  .autoprogress-bar{height:100%; width:0; background:var(--gold); border-radius:99px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="header-fixed">
+    <div id="brand">SENCIA COSMÉTICOS <span>/</span> ABELHA RAINHA</div>
+    <div id="progress-wrap"><div id="progress-bar"></div></div>
+  </div>
+  <div id="topbar"><button id="back-btn" aria-label="Voltar">‹</button></div>
+  <div id="screen"></div>
+</div>
+
+<script>
+/* =========================================================================
+   QUIZ_CONFIG — tudo que é conteúdo mora aqui. O motor (mais abaixo) só lê isto.
+
+   Estrutura das perguntas (SPIN Selling):
+     S  Situação    -> q_momento, q_linha
+     P  Problema    -> q_problema_* (muda conforme o momento)
+     I  Implicação  -> q_implicacao
+     N  Necessidade -> q_ganho
+     +  Compromisso -> q_passo (separa quem quer pedido agora de quem quer só olhar)
+   ========================================================================= */
+const QUIZ_CONFIG = {
+
+  // Para onde vai cada lead e cada tela vista. Vazio = desligado (o quiz funciona igual).
+  //  - leadWebhook: recebe o lead completo (nome, WhatsApp, cidade, respostas, temperatura)
+  //  - trackEndpoint: recebe o funil (telas vistas) — mesmo protocolo do quiz da Karden
+  delivery: {
+    leadWebhook: 'https://script.google.com/macros/s/AKfycbzeBcBX70R60stv7aN_SKI-dNrD0YdL7d3g4-ahMduWFLgtmJ627sjO3IgCUkiH0lQ/exec',
+    trackEndpoint: ''
+  },
+
+  // WhatsApp da Sencia (só números, com DDI. Ex: 5511999999999). Vazio = não mostra o botão.
+  whatsappNumber: '5511976191367',
+  // Mensagem que já vem escrita na conversa quando a pessoa cai no WhatsApp.
+  whatsappMessage: 'Oi, preenchi o Quiz e quero saber mais sobre a Revenda na Abelha Rainha',
+  // Link do catálogo (PDF/Drive/site). Vazio = não mostra o botão.
+  catalogUrl: '',
+
+  labels: {
+    intro:'Início', q_momento:'S: Momento', q_problema_nunca:'P: Trava (nunca revendeu)',
+    q_problema_volta:'P: Incômodo (já vendeu/outras marcas)', q_problema_ar:'P: Reposição (já revende)',
+    q_implicacao:'I: O que acontece', q_ganho:'N: O que seria valioso', q_linha:'S: Linha de interesse',
+    q_passo:'Próximo passo', resultado:'Resultado', cadastro:'Cadastro', obrigada:'Obrigada'
+  },
+
+  flow: [
+    {
+      id:'intro', type:'intro',
+      eyebrow:'Aplicação para revendedoras',
+      title:'Quer revender Abelha Rainha? Descubra o melhor jeito de começar.',
+      text:'Responda 6 perguntas e a gente mostra o seu próximo passo na revenda. No final, a equipe da Sencia te manda o catálogo no WhatsApp.',
+      perks:['6 perguntas rápidas','Catálogo no seu WhatsApp','Atendimento da equipe Sencia'],
+      cta:'Quero começar',
+      legal:'Leva menos de 2 minutos. Seus dados ficam seguros.',
+      next:'q_momento'
+    },
+
+    /* ---------- S — Situação ---------- */
+    {
+      id:'q_momento', type:'question',
+      title:'Qual dessas opções descreve melhor seu momento?',
+      answerKey:'momento',
+      options:[
+        { icon:'🌱', label:'Nunca revendi cosméticos', value:'nunca' },
+        { icon:'🔁', label:'Já revendi e quero voltar', value:'voltar' },
+        { icon:'🛍️', label:'Já vendo produtos de outras marcas', value:'outras' },
+        { icon:'🐝', label:'Já revendo Abelha Rainha', value:'ar' }
+      ],
+      next:(a)=> a.value==='nunca' ? 'q_problema_nunca' : a.value==='ar' ? 'q_problema_ar' : 'q_problema_volta'
+    },
+
+    /* ---------- P — Problema (um por perfil) ---------- */
+    {
+      id:'q_problema_nunca', type:'question',
+      title:'O que mais te trava para dar o primeiro passo?',
+      subtitle:'Escolha o que mais pesa hoje.',
+      answerKey:'problema',
+      options:[
+        { icon:'💰', label:'Não sei quanto preciso investir', value:'investimento',
+          topic:'saber quanto investir', mirror:'não saber quanto investir' },
+        { icon:'📦', label:'Não sei como fazer o primeiro pedido', value:'primeiro_pedido',
+          topic:'o primeiro pedido', mirror:'não saber como fazer o primeiro pedido' },
+        { icon:'🤔', label:'Tenho medo de não conseguir clientes', value:'clientes',
+          topic:'como conquistar as primeiras clientes', mirror:'o receio de não conseguir clientes' }
+      ],
+      next:'q_implicacao'
+    },
+    {
+      id:'q_problema_volta', type:'question',
+      title:'O que mais te incomoda na revenda hoje?',
+      subtitle:'Escolha o que mais pesa hoje.',
+      answerKey:'problema',
+      options:[
+        { icon:'🔎', label:'Minhas clientes pedem produtos que eu não tenho', value:'falta_produto',
+          topic:'produtos que as clientes pedem', mirror:'clientes pedindo produtos que você não tem' },
+        { icon:'📚', label:'Meu catálogo está repetitivo, com pouca novidade', value:'catalogo',
+          topic:'ampliar o catálogo', mirror:'um catálogo com pouca novidade' },
+        { icon:'🧾', label:'As condições de revenda não compensam', value:'condicoes',
+          topic:'as condições de revenda', mirror:'condições de revenda que não compensam' }
+      ],
+      next:'q_implicacao'
+    },
+    {
+      id:'q_problema_ar', type:'question',
+      title:'O que mais pesa na hora de repor o estoque com a Abelha Rainha?',
+      subtitle:'Escolha o que mais pesa hoje.',
+      answerKey:'problema',
+      options:[
+        { icon:'📖', label:'Não ter o catálogo completo à mão', value:'catalogo',
+          topic:'o catálogo', mirror:'não ter o catálogo completo à mão' },
+        { icon:'🧾', label:'Entender as condições de pedido', value:'condicoes',
+          topic:'as condições de pedido', mirror:'não entender bem as condições de pedido' },
+        { icon:'🚚', label:'Saber como funciona a entrega na minha região', value:'entrega',
+          topic:'a entrega na sua região', mirror:'a dúvida sobre a entrega na sua região' }
+      ],
+      next:'q_implicacao'
+    },
+
+    /* ---------- I — Implicação ---------- */
+    {
+      id:'q_implicacao', type:'question',
+      title:'E o que costuma acontecer por causa disso?',
+      subtitle:'Seja sincera, é só entre nós.',
+      answerKey:'implicacao',
+      options:[
+        { icon:'💸', label:'Deixo de vender e a cliente compra de outra pessoa', value:'perde_venda',
+          mirror:'perder venda para outra revendedora' },
+        { icon:'⏳', label:'Vou adiando e acabo desanimando', value:'adia',
+          mirror:'deixar a vontade de lado e desanimar' },
+        { icon:'📉', label:'Vendo menos do que eu poderia', value:'vende_menos',
+          mirror:'vender menos do que poderia' },
+        { icon:'🌤️', label:'Ainda nada, estou só começando', value:'comecando',
+          mirror:'' }
+      ],
+      next:'q_ganho'
+    },
+
+    /* ---------- N — Necessidade de solução ---------- */
+    {
+      id:'q_ganho', type:'question',
+      title:'Se isso estivesse resolvido, o que seria mais valioso pra você?',
+      answerKey:'ganho',
+      options:[
+        { icon:'💵', label:'Ter uma renda extra todo mês', value:'renda', phrase:'ter uma renda extra' },
+        { icon:'🕰️', label:'Vender no meu ritmo', value:'ritmo', phrase:'vender no seu ritmo' },
+        { icon:'💄', label:'Oferecer mais opções para minhas clientes', value:'opcoes', phrase:'oferecer mais opções às suas clientes' },
+        { icon:'👀', label:'Conhecer como funciona antes de decidir', value:'conhecer', phrase:'conhecer a revenda com calma antes de decidir' }
+      ],
+      next:'q_linha'
+    },
+
+    /* ---------- S — Situação (interesse) ---------- */
+    {
+      id:'q_linha', type:'question',
+      title:'Qual linha você mostraria primeiro para uma cliente?',
+      subtitle:'Escolha uma.',
+      answerKey:'linha',
+      options:[
+        { label:'Maquiagem', value:'maquiagem', phrase:'maquiagem' },
+        { label:'Perfumaria e body splash', value:'perfumaria', phrase:'perfumaria e body splash' },
+        { label:'Cuidados com a pele', value:'pele', phrase:'cuidados com a pele' },
+        { label:'Cabelos', value:'cabelos', phrase:'cabelos' },
+        { label:'Corpo e banho', value:'corpo', phrase:'corpo e banho' },
+        { label:'Quero ver o catálogo antes de escolher', value:'catalogo' }
+      ],
+      next:'q_passo'
+    },
+
+    /* ---------- Compromisso ---------- */
+    {
+      id:'q_passo', type:'question',
+      title:'Qual seria seu próximo passo?',
+      answerKey:'passo',
+      options:[
+        { icon:'🚀', label:'Quero conhecer as condições para fazer um pedido nos próximos dias', value:'pedido', temperatura:'quente' },
+        { icon:'🗓️', label:'Quero me organizar para começar ou voltar a vender neste mês', value:'organizar', temperatura:'morno' },
+        { icon:'📖', label:'Quero olhar o catálogo com calma', value:'catalogo', temperatura:'frio' }
+      ],
+      next:'resultado'
+    },
+
+    /* ---------- Resultado (aparece ANTES de pedir o WhatsApp) ---------- */
+    {
+      id:'resultado', type:'result',
+      cta:'Quero receber o catálogo',
+      profiles:{
+        nunca:{
+          eyebrow:'Para você que está começando',
+          title:'Seu primeiro passo na revenda',
+          body:(c)=>`${c.explore} e tire suas dúvidas com a Sencia sobre como fazer o primeiro pedido.`
+        },
+        voltar:{
+          eyebrow:'Para você que quer vender mais',
+          title:'Novas opções para o seu catálogo',
+          body:(c)=> c.linha
+            ? `Conheça a seleção da Abelha Rainha em <b>${c.linha}</b> e veja o que você pode apresentar às suas clientes.`
+            : `Conheça a seleção da Abelha Rainha e veja o que você pode apresentar às suas clientes.`
+        },
+        ar:{
+          eyebrow:'Para você que já revende',
+          title:'Seu próximo passo com a Sencia',
+          body:(c)=>`A equipe da Sencia pode te ajudar com <b>${c.topic || 'o seu próximo pedido'}</b>.`
+        }
+      },
+      next:'cadastro'
+    },
+
+    /* ---------- Cadastro ---------- */
+    {
+      id:'cadastro', type:'lead',
+      title:'Receba o catálogo e tire suas dúvidas com a Sencia',
+      text:'Deixe seus dados para a equipe entrar em contato e conversar sobre a revenda na sua região.',
+      cta:'Quero receber o catálogo no WhatsApp',
+      consent:'Ao continuar, você concorda em receber o catálogo e o contato da equipe da Sencia Cosméticos por WhatsApp, de acordo com a LGPD.',
+      next:'obrigada'
+    },
+
+    {
+      id:'obrigada', type:'thanks',
+      title:'Pronto! Seus dados chegaram.',
+      text:'Estamos abrindo o WhatsApp da Sencia. Se não abrir sozinho, toque no botão abaixo e envie a mensagem para receber o catálogo.'
+    }
+  ]
+};
+
+
+/* =========================================================================
+   MOTOR DO QUIZ — genérico, dirigido pela config acima.
+   ========================================================================= */
+(function(){
+  const state = { currentId: QUIZ_CONFIG.flow[0].id, history: [], answers: {}, lead: {}, utm: {} };
+  const byId = {};
+  QUIZ_CONFIG.flow.forEach(s => byId[s.id] = s);
+
+  // Barra de progresso: conta as 6 perguntas (só uma das 3 versões do "problema" entra).
+  const PROGRESS_STEPS = ['q_momento','PROBLEMA','q_implicacao','q_ganho','q_linha','q_passo','CADASTRO'];
+  function progressIndex(id){
+    if (id.indexOf('q_problema_') === 0) return 1;
+    if (id === 'resultado' || id === 'cadastro' || id === 'obrigada') return 6;
+    return PROGRESS_STEPS.indexOf(id);
+  }
+
+  const screenEl = document.getElementById('screen');
+  const progressBar = document.getElementById('progress-bar');
+  const backBtn = document.getElementById('back-btn');
+  backBtn.addEventListener('click', goBack);
+
+  (function captureUTM(){
+    const p = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid'].forEach(k=>{
+      const v = p.get(k); if (v) state.utm[k] = v;
+    });
+  })();
+
+  /* ---------------- tracking: nunca atrapalha o quiz ---------------- */
+  const sid = (function(){
+    const KEY='sencia_quiz_sid';
+    try { const s = localStorage.getItem(KEY); if (s) return s; } catch(e){}
+    const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : 'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+    try { localStorage.setItem(KEY,id); } catch(e){}
+    return id;
+  })();
+
+  function post(url, body, mode){
+    if (!url) return;
+    try {
+      fetch(url, { method:'POST', mode: mode || 'cors', keepalive:true,
+        headers:{'Content-Type':'text/plain;charset=UTF-8'}, body: JSON.stringify(body) }).catch(()=>{});
+    } catch(e){}
+  }
+  function track(type, extra){
+    post(QUIZ_CONFIG.delivery.trackEndpoint, Object.assign({ sid, type, utm: state.utm }, extra||{}));
+  }
+  function trackView(screen){
+    track('view', { step:{ id:screen.id, label:(QUIZ_CONFIG.labels||{})[screen.id]||screen.id, index:QUIZ_CONFIG.flow.indexOf(screen) }});
+  }
+
+  function answersFlat(){
+    const out = {};
+    Object.keys(state.answers).forEach(k => { out[k] = state.answers[k].value; });
+    return out;
+  }
+  function chosen(key){
+    const a = state.answers[key];
+    if (!a) return null;
+    const screen = QUIZ_CONFIG.flow.find(s => s.answerKey === key && s.options && s.options.some(o => o.value === a.value));
+    return screen ? screen.options.find(o => o.value === a.value) : null;
+  }
+  function temperatura(){
+    const o = chosen('passo');
+    return o ? o.temperatura : null;
+  }
+
+  /* ---------------- navegação ---------------- */
+  function resolveNext(screen, ans){ return typeof screen.next === 'function' ? screen.next(ans, state) : screen.next; }
+  function goTo(id, dir){
+    if (dir === 'fwd') state.history.push(state.currentId);
+    state.currentId = id; render(dir);
+  }
+  function goBack(){
+    if (!state.history.length) return;
+    state.currentId = state.history.pop(); render('back');
+  }
+  function updateProgress(){
+    const idx = progressIndex(state.currentId);
+    if (idx < 0){ progressBar.style.width = '0%'; return; }
+    progressBar.style.width = (((idx + 1) / PROGRESS_STEPS.length) * 100) + '%';
+  }
+
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function render(dir){
+    const screen = byId[state.currentId];
+    trackView(screen);
+    backBtn.classList.toggle('visible', state.history.length > 0 && !['intro','thanks'].includes(screen.type));
+    const leave = dir === 'back' ? 'leave-back' : 'leave-fwd';
+    const enter = dir === 'back' ? 'enter-back' : 'enter-fwd';
+    screenEl.classList.add(leave);
+    setTimeout(() => {
+      screenEl.innerHTML = build(screen);
+      attach(screen);
+      updateProgress();
+      window.scrollTo(0,0);
+      screenEl.classList.remove(leave);
+      screenEl.classList.add(enter);
+      void screenEl.offsetWidth;
+      screenEl.classList.remove(enter);
+    }, dir ? 200 : 0);
+  }
+
+  /* ---------------- builders ---------------- */
+  function build(s){
+    switch (s.type){
+      case 'intro': return buildIntro(s);
+      case 'question': return buildQuestion(s);
+      case 'lines': return buildLines(s);
+      case 'result': return buildResult(s);
+      case 'lead': return buildLead(s);
+      case 'thanks': return buildThanks(s);
+    }
+    return '';
+  }
+
+  function buildIntro(s){
+    return `
+      <div class="hero">
+        <div class="bee">🐝</div>
+        <div class="eyebrow">${esc(s.eyebrow)}</div>
+        <h1 class="q-title">${esc(s.title)}</h1>
+        <p>${esc(s.text)}</p>
+        <ul class="perks">${(s.perks||[]).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+      <button type="button" id="start-btn" class="primary-btn">${esc(s.cta)}</button>
+      <div class="legal-text">${esc(s.legal)}</div>`;
+  }
+
+  function isSel(s, v){ const a = state.answers[s.answerKey]; return !!a && a.value === v; }
+
+  function buildQuestion(s){
+    const opts = s.options.map((o,i) => `
+      <button type="button" class="opt-btn${isSel(s,o.value)?' selected':''}" data-idx="${i}">
+        ${o.icon ? `<span class="opt-icon">${o.icon}</span>` : ''}<span class="opt-label">${esc(o.label)}</span><span class="opt-arrow">›</span>
+      </button>`).join('');
+    return `
+      <h1 class="q-title">${esc(s.title)}</h1>
+      ${s.subtitle ? `<p class="q-subtitle">${esc(s.subtitle)}</p>` : '<div style="height:14px"></div>'}
+      <div class="options">${opts}</div>`;
+  }
+
+  function buildLines(s){
+    const cards = s.options.map((o,i) => {
+      const media = o.photo ? `<img src="${esc(o.photo)}" alt="${esc(o.label)}">` : esc(o.emoji||'');
+      return `<button type="button" class="line-card${o.wide?' wide':''}${isSel(s,o.value)?' selected':''}" data-idx="${i}">
+        <div class="line-photo">${media}</div><div class="line-name">${esc(o.label)}</div></button>`;
+    }).join('');
+    return `
+      <h1 class="q-title">${esc(s.title)}</h1>
+      ${s.subtitle ? `<p class="q-subtitle">${esc(s.subtitle)}</p>` : ''}
+      <div class="line-grid">${cards}</div>`;
+  }
+
+  // ctx usado nos textos do resultado
+  function resultCtx(){
+    const linha = chosen('linha');
+    const prob = chosen('problema');
+    const semLinha = !linha || linha.value === 'catalogo';
+    return {
+      linha: semLinha ? '' : linha.phrase,
+      explore: semLinha ? 'Explore o catálogo da Abelha Rainha' : `Explore a linha de <b>${esc(linha.phrase)}</b>`,
+      topic: prob ? prob.topic : ''
+    };
+  }
+  function profileKey(){
+    const m = state.answers.momento ? state.answers.momento.value : 'nunca';
+    return m === 'nunca' ? 'nunca' : m === 'ar' ? 'ar' : 'voltar';
+  }
+
+  function buildResult(s){
+    const p = s.profiles[profileKey()];
+    const c = resultCtx();
+    const prob = chosen('problema'), impl = chosen('implicacao'), gain = chosen('ganho');
+    // espelho SPIN: devolve a dor + a implicação + o ganho com as palavras dela
+    let mirror = '';
+    if (prob && gain){
+      const parts = [];
+      parts.push(`Você contou que o que mais pesa é <b>${esc(prob.mirror)}</b>`);
+      if (impl && impl.value !== 'comecando') parts.push(` e que isso faz você correr o risco de <b>${esc(impl.mirror)}</b>`);
+      parts.push(`. O que você busca é <b>${esc(gain.phrase)}</b>.`);
+      mirror = `<div class="mirror">${parts.join('')}</div>`;
+    }
+    track('result', { answers: answersFlat(), temperatura: temperatura() });
+    return `
+      <div class="res-card">
+        <div class="eyebrow">${esc(p.eyebrow)}</div>
+        <h2>${esc(p.title)}</h2>
+        <p>${p.body(c)}</p>
+      </div>
+      ${mirror}
+      <ul class="bullets">
+        <li>Catálogo completo da Abelha Rainha no seu WhatsApp</li>
+        <li>Condições de revenda explicadas pela equipe da Sencia</li>
+        <li>Atendimento pensado para a sua região</li>
+      </ul>
+      <button type="button" id="cta-btn" class="primary-btn">${esc(s.cta)}</button>`;
+  }
+
+  function buildLead(s){
+    return `
+      <div class="lead-card">
+        <div class="eyebrow" style="text-align:center">Último passo</div>
+        <h1 class="q-title">${esc(s.title)}</h1>
+        <p class="q-subtitle" style="margin-bottom:6px">${esc(s.text)}</p>
+        <div class="field"><label for="f-nome">Nome</label>
+          <input id="f-nome" class="text-input" type="text" autocomplete="name" placeholder="Seu nome" value="${esc(state.lead.nome||'')}"></div>
+        <div class="field"><label for="f-whats">WhatsApp</label>
+          <input id="f-whats" class="text-input" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 91234-5678" value="${esc(state.lead.whatsappLocal||'')}"></div>
+        <div class="field"><label for="f-cidade">Cidade/UF</label>
+          <input id="f-cidade" class="text-input" type="text" autocomplete="address-level2" placeholder="Ex.: Campinas/SP" value="${esc(state.lead.cidade||'')}"></div>
+        <button type="button" id="send-btn" class="primary-btn" disabled>${esc(s.cta)}</button>
+        <p class="consent-text">${esc(s.consent)}</p>
+      </div>`;
+  }
+
+  function waLink(){
+    const n = QUIZ_CONFIG.whatsappNumber;
+    if (!n) return '';
+    return `https://wa.me/${n.replace(/\D/g,'')}?text=${encodeURIComponent(QUIZ_CONFIG.whatsappMessage)}`;
+  }
+
+  function buildThanks(s){
+    const wa = waLink();
+    const cat = QUIZ_CONFIG.catalogUrl;
+    return `
+      <div class="thanks">
+        <div class="big">🐝</div>
+        <h1 class="q-title">${esc(s.title)}</h1>
+        <p class="q-subtitle">${esc(s.text)}</p>
+        ${wa ? `<a class="wa-btn" id="wa-btn" href="${esc(wa)}" target="_blank" rel="noopener">Abrir o WhatsApp da Sencia</a>` : ''}
+        ${cat ? `<a class="ghost-link" href="${esc(cat)}" target="_blank" rel="noopener">Ver o catálogo agora</a>` : ''}
+      </div>`;
+  }
+
+  /* ---------------- handlers ---------------- */
+  function attach(s){
+    if (s.type === 'intro'){
+      document.getElementById('start-btn').addEventListener('click', () => goTo(resolveNext(s), 'fwd'));
+    } else if (s.type === 'question' || s.type === 'lines'){
+      screenEl.querySelectorAll('[data-idx]').forEach(el => el.addEventListener('click', () => {
+        const o = s.options[+el.dataset.idx];
+        const ans = { value:o.value };
+        state.answers[s.answerKey] = ans;
+        screenEl.querySelectorAll('[data-idx]').forEach(e => e.classList.remove('selected'));
+        el.classList.add('selected');
+        setTimeout(() => goTo(resolveNext(s, ans), 'fwd'), 180);
+      }));
+    } else if (s.type === 'result'){
+      document.getElementById('cta-btn').addEventListener('click', () => goTo(resolveNext(s), 'fwd'));
+    } else if (s.type === 'lead'){
+      attachLead(s);
+    } else if (s.type === 'thanks'){
+      const w = document.getElementById('wa-btn');
+      if (w) w.addEventListener('click', () => track('whatsapp_click'));
+    }
+  }
+
+  function maskPhone(v){
+    const d = v.replace(/\D/g,'').slice(0,11);
+    if (d.length > 6) return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+    if (d.length > 2) return `(${d.slice(0,2)}) ${d.slice(2)}`;
+    return d ? `(${d}` : '';
+  }
+
+  function attachLead(s){
+    const nome = document.getElementById('f-nome');
+    const whats = document.getElementById('f-whats');
+    const cidade = document.getElementById('f-cidade');
+    const btn = document.getElementById('send-btn');
+    const valid = () => nome.value.trim().length >= 2
+      && /^\d{10,11}$/.test(whats.value.replace(/\D/g,''))
+      && cidade.value.trim().length >= 2;
+    const refresh = () => { btn.disabled = !valid(); };
+    whats.addEventListener('input', () => { whats.value = maskPhone(whats.value); refresh(); });
+    [nome, cidade].forEach(i => i.addEventListener('input', refresh));
+    refresh();
+
+    btn.addEventListener('click', () => {
+      if (!valid() || btn.dataset.sent) return;
+      btn.dataset.sent = '1'; btn.disabled = true;
+      state.lead = {
+        nome: nome.value.trim(),
+        whatsappLocal: whats.value,
+        whatsapp: '+55' + whats.value.replace(/\D/g,''),
+        cidade: cidade.value.trim()
+      };
+      const payload = {
+        sid,
+        lead: { nome: state.lead.nome, whatsapp: state.lead.whatsapp, cidade: state.lead.cidade },
+        perfil: profileKey(),
+        temperatura: temperatura(),
+        respostas: answersFlat(),
+        respostasTexto: Object.keys(state.answers).reduce((o,k)=>{ const c = chosen(k); if (c) o[k] = c.label; return o; }, {}),
+        utm: state.utm,
+        timestamp: new Date().toISOString()
+      };
+      console.log('[quiz] lead:', payload);
+      post(QUIZ_CONFIG.delivery.leadWebhook, payload, 'no-cors');
+      track('lead', { lead: { nome: payload.lead.nome, whatsapp: payload.lead.whatsapp }, answers: answersFlat() });
+      try { if (typeof window.fbq === 'function') window.fbq('track','Lead'); } catch(e){}
+      goTo(resolveNext(s), 'fwd');
+      // cai direto no WhatsApp com a mensagem pronta (a tela de obrigada fica de reserva)
+      const wa = waLink();
+      if (wa) setTimeout(() => {
+        track('whatsapp_redirect');
+        try { if (typeof window.fbq === 'function') window.fbq('track','Contact'); } catch(e){}
+        window.location.href = wa;
+      }, 400);
+    });
+  }
+
+  render(null);
+})();
+</script>
+</body>
+</html>
